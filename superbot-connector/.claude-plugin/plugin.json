@@ -1,0 +1,7 @@
+{
+  "name": "superbot-connector",
+  "version": "0.1.0",
+  "description": "Call models on the superbot.gg API from Claude Code, plus an opt-in launcher that runs one Claude Code session through it.",
+  "author": { "name": "zmisys" },
+  "keywords": ["superbot", "connector", "mcp"]
+}

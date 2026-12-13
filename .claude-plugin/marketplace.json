@@ -1,0 +1,11 @@
+{
+  "name": "zmisys",
+  "owner": { "name": "zmisys" },
+  "plugins": [
+    {
+      "name": "superbot-connector",
+      "source": "./superbot-connector",
+      "description": "Call models on the superbot.gg API from Claude Code, plus an opt-in launcher that runs one Claude Code session through it."
+    }
+  ]
+}
