@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "superbot-api": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/index.mjs"],
+      "env": {
+        "SUPERBOT_API_KEY": "${SUPERBOT_API_KEY:-}",
+        "SUPERBOT_BASE_URL": "${SUPERBOT_BASE_URL:-https://api.superbot.gg/v1}"
+      }
+    }
+  }
+}

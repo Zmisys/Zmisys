@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Runs ONE Claude Code session through the superbot.gg API.
+# The four variables below exist only inside this process. Nothing is written to
+# disk, your shell, or any settings file. To go back: run plain `claude`.
+set -euo pipefail
+
+: "${SUPERBOT_API_KEY:?Set SUPERBOT_API_KEY to your sbc_ key first (see .env.example)}"
+if [ "$SUPERBOT_API_KEY" = "sbc_YOUR_KEY" ]; then
+  echo "SUPERBOT_API_KEY is still the placeholder. Put your real sbc_ key in it." >&2
+  exit 1
+fi
+base="${SUPERBOT_BASE_URL:-https://api.superbot.gg/v1}"
+
+echo "claude-superbot: this session sends prompts and code to ${base} (not Anthropic). Plain 'claude' is unchanged." >&2
+
+OPENAI_BASE_URL="$base" \
+OPENAI_API_KEY="$SUPERBOT_API_KEY" \
+ANTHROPIC_BASE_URL="${SUPERBOT_ANTHROPIC_BASE_URL:-$base}" \
+ANTHROPIC_API_KEY="$SUPERBOT_API_KEY" \
+exec claude "$@"
